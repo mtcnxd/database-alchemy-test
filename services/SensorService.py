@@ -6,9 +6,15 @@ class SensorService:
     def __init__(self, session):
         self.session = session
 
-    def get_sensor_data(self, row_id):
+    def get_sensor_info(self, sensor_id):
+        return self.session.query(Sensor)\
+            .filter(Sensor.id == sensor_id)\
+            .first()
+
+    def get_sensor_data(self, sensor_id):
         return self.session.query(SensorData)\
-            .filter(SensorData.id == row_id)\
+            .filter(SensorData.sensor_id == sensor_id)\
+            .order_by(SensorData.last_updated.desc())\
             .first()
 
     def save_sensor_data(self, sensor_data):
