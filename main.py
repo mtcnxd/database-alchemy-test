@@ -11,12 +11,12 @@ sensors = session.query(Sensor).all()
 for sensor in sensors:
     print(sensor.location, sensor.created_at)
 
-# Search a row by id
+# Search row by id
 test = session.get(Sensor, 274)
 print(test.location)
 
-# Create a new row in users table
-new_user = User(
+# Create new row in users table
+new_user = User (
     name="John Deere",
     email="address@domain.com",
     phone="+52.9999454545",
@@ -29,7 +29,6 @@ session.commit()
 session.close()
 
 apiService = APIService()
-
 date_time = apiService.getDateTime()
 
 print(f"Current date {date_time['date']} and time {date_time['time']} on the server")
