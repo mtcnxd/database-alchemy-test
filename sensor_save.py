@@ -6,6 +6,16 @@ import random
 import json
 import time
 
+def insert_data(sensor):
+    sensor_data = SensorData (
+        sensor_id=sensor,
+        sensor_value=random.randint(1, 100),
+        sensor_status=True
+    )
+
+    sensorService.save_sensor_data(sensor_data)
+    
+
 with SessionLocal() as session:
     sensorService = SensorService(session)
     users = session.query(User).filter(User.is_active == True).all()
@@ -17,16 +27,16 @@ with SessionLocal() as session:
             count = 1
             for sensor in sensor_by_user['sensors']:
                 result = sensorService.get_sensor_info(sensor_id=sensor)
-                last_value = result.sensor_data[-1].sensor_value
 
-                print (f"{count}) User: {user.name} | Sensor: {result.name} | Location: {result.location} | Last Value: {last_value}")
+                if result.sensor_data:
+                    last_value = result.sensor_data[-1].sensor_value
+                else:
+                    last_value = 0
 
-                sensor_data = SensorData (
-                    sensor_id=sensor,
-                    sensor_value=random.randint(1, 100),
-                    sensor_status=True
-                )
+                print (f"{count}) User: {user.name} | Location: {result.location} | Sensor: {result.name} | Last Value: {last_value}")
+                print ("------------------------------------------------------------------------------------------------------------")
 
-                sensorService.save_sensor_data(sensor_data)
+                insert_data(sensor)
+
                 count = count + 1
                 time.sleep(0.1)
