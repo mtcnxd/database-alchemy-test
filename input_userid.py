@@ -11,6 +11,10 @@ def get_userid_data(userid):
         sensorService = SensorService(session)
         user = session.query(User).filter(User.id == userid).first()
 
+        if not user:
+            print(f"The userid with key {userid} not found")
+            return
+
         if user.sensors:
             sensor_by_user = json.loads(user.sensors)
 
